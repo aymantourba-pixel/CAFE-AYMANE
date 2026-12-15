@@ -20,6 +20,40 @@
   --color-latte: #b9a690;
   --color-gold: #c9a45c;
   --color-gold-light: #e0c389;
+
+  /* Café AYMANE — style rétro clair */
+  --color-creme: #efe6da;
+  --color-sable: #e4d6c3;
+  --color-brun: #3b2418;
+  --color-brun-soft: #6e5546;
+  --color-terra: #c8875e;
+  --font-retro: var(--font-fraunces), Georgia, serif;
+  --font-groovy: var(--font-shrikhand), var(--font-fraunces), serif;
+}
+
+/* Scènes de l'histoire : empilées sans animation, superposées avec animation. */
+@media (prefers-reduced-motion: no-preference) {
+  .story-stage {
+    height: 100svh;
+    overflow: hidden;
+  }
+  .story-scene {
+    position: absolute;
+    inset: 0;
+  }
+  .story-scene:not(:first-child) {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-scene {
+    position: relative;
+    min-height: 100svh;
+  }
+  .story-anim {
+    display: none;
+  }
 }
 
 /* ---------- Café AYMANE : animations et composants ---------- */
@@ -34,6 +68,114 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Lenis (défilement doux) : c'est lui qui anime, pas le navigateur. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- Loader : logo au centre, puis le rideau beige remonte (1 s au total) ---------- */
+.cafe-loader {
+  animation: loader-up 0.45s cubic-bezier(0.76, 0, 0.24, 1) 0.55s both;
+  pointer-events: none;
+}
+.cafe-loader-logo {
+  animation: loader-logo 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes loader-logo {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes loader-up {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cafe-loader {
+    animation: loader-fade 0.3s ease 0.3s both;
+  }
+  .cafe-loader-logo {
+    animation: none;
+  }
+}
+@keyframes loader-fade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ---------- Grain : bruit très léger, effet papier ---------- */
+.cafe-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.23 0 0 0 0 0.14 0 0 0 0 0.09 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
+}
+
+/* ---------- Apparition douce au scroll ---------- */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+.reveal-ready [data-reveal].is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* FAQ : flèche qui tourne quand la question est ouverte */
+.faq-item[open] .faq-icon {
+  rotate: 45deg;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ---------- Bande qui défile ---------- */
+.cafe-marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.cafe-marquee:hover .cafe-marquee-track,
+.cafe-marquee[data-paused="true"] .cafe-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cafe-marquee-track {
+    animation: none;
   }
 }
 
@@ -76,9 +218,21 @@ html {
   animation: hero-zoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes carte-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-in,
-  .hero-zoom {
+  .hero-zoom,
+  #carte-panel {
     animation: none;
   }
   .reveal {

@@ -1,307 +1,140 @@
-import Image from "next/image";
-import Hero from "./_components/Hero";
-import Navbar, { Logo } from "./_components/Navbar";
-import Reveal from "./_components/Reveal";
-import WhatsAppFab from "./_components/WhatsAppFab";
-import { address, gallery, hours, mapEmbed, mapLink, menu, whatsappLink } from "./_components/data";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import Header, { Wordmark } from "./_components/Header";
+import Loader from "./_components/Loader";
+import Marquee from "./_components/Marquee";
+import Menu from "./_components/Menu";
+import RevealObserver from "./_components/Reveal";
+import {
+  Ambiance,
+  AvisClients,
+  CafeEnGrains,
+  CarteFidelite,
+  FAQ,
+  GrainALaTasse,
+  LesChiffres,
+  NosSignatures,
+  NotreHistoire,
+  NousTrouver,
+  PetitDejeuner,
+} from "./_components/Sections";
+import Story, { type ScenePhoto } from "./_components/Story";
+import { address, hours, whatsappLink } from "./_components/data";
 
-const ORDER_MESSAGE = "Bonjour Café AYMANE, je souhaite passer une commande.";
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="mb-5 flex items-center gap-3 text-xs font-medium tracking-[0.3em] text-gold uppercase">
-      <span className="h-px w-8 bg-gold" aria-hidden />
-      {children}
-    </p>
-  );
+// Photos des scènes, déposées dans public/cafe-aymane/ (grind, pour, sip, cafe).
+// Une version détourée facultative (ex. grind-cut.png) passe devant le mot terracotta.
+function findPhoto(name: string): ScenePhoto {
+  const dir = path.join(process.cwd(), "public", "cafe-aymane");
+  const pick = (base: string, exts: string[]) => {
+    const ext = exts.find((e) => existsSync(path.join(dir, `${base}.${e}`)));
+    return ext ? `/cafe-aymane/${base}.${ext}` : null;
+  };
+  return { src: pick(name, ["jpg", "jpeg", "webp", "png"]), cut: pick(`${name}-cut`, ["png", "webp"]) };
 }
 
 export default function CafeAymane() {
   return (
     <>
       <a
-        href="#menu"
-        className="sr-only z-[60] rounded-full bg-gold px-5 py-3 text-espresso focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        href="#carte"
+        className="sr-only z-[60] rounded-full bg-brun px-5 py-3 text-creme focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
       >
         Aller à la carte
       </a>
-      <Navbar />
+      <Loader />
+      <Header />
 
-      <main id="top">
-        <Hero />
+      <main>
+        <Story
+          photos={{ grind: findPhoto("grind"), pour: findPhoto("pour"), sip: findPhoto("sip"), cafe: findPhoto("cafe") }}
+        />
 
-        {/* ---------------- MENU ---------------- */}
-        <section id="menu" className="scroll-mt-20 bg-espresso py-24 sm:py-32">
-          <div className="mx-auto max-w-6xl px-6">
-            <Reveal className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div>
-                <Eyebrow>La carte</Eyebrow>
-                <h2 className="font-display text-4xl font-medium sm:text-6xl">Cafés, thés &amp; douceurs</h2>
+        <Marquee />
+        <NotreHistoire />
+        <GrainALaTasse />
+
+        {/* ---------------- LA CARTE ---------------- */}
+        <section id="carte" className="scroll-mt-16 bg-creme py-24 sm:py-32">
+          <div className="mx-auto max-w-7xl px-6 sm:px-10">
+            <div className="flex flex-col justify-between gap-6 border-b border-brun/15 pb-10 md:flex-row md:items-end">
+              <div data-reveal>
+                <p className="mb-3 text-[11px] font-semibold tracking-[0.22em] text-brun-soft uppercase">
+                  Café AYMANE › La carte
+                </p>
+                <h2 className="font-retro text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] font-black tracking-[-0.02em] text-brun [font-variation-settings:'SOFT'_100,'WONK'_1]">
+                  La carte <span className="font-groovy font-normal text-terra">en dirhams</span>
+                </h2>
               </div>
-              <p className="max-w-sm text-latte">
-                Touchez un produit pour le commander directement sur WhatsApp. Prix en dirhams, service compris.
+              <p className="max-w-xs text-[15px] leading-6 text-brun-soft">
+                Touchez un produit pour le commander sur WhatsApp. Service compris.
               </p>
-            </Reveal>
+            </div>
 
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {menu.map((item, i) => (
-                <li key={item.name}>
-                  <Reveal delay={(i % 4) * 90} className="h-full">
-                    <a
-                      href={whatsappLink(`Bonjour Café AYMANE, je voudrais commander : ${item.name} (${item.price} DH).`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gold/10 bg-roast transition duration-300 hover:-translate-y-0.5 hover:border-gold/40"
-                    >
-                      <div className="relative aspect-[4/3] overflow-hidden">
-                        <Image
-                          src={item.image}
-                          alt={item.alt}
-                          fill
-                          sizes="(min-width: 1024px) 270px, (min-width: 640px) 50vw, 100vw"
-                          className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                          style={item.position ? { objectPosition: item.position } : undefined}
-                        />
-                      </div>
-                      <div className="flex flex-1 flex-col p-5">
-                        <div className="flex items-baseline justify-between gap-3">
-                          <h3 className="font-display text-2xl font-medium">{item.name}</h3>
-                          <span className="shrink-0 font-display text-xl text-gold">{item.price} DH</span>
-                        </div>
-                        <p className="mt-2 flex-1 text-sm leading-6 text-latte">{item.description}</p>
-                        <span className="mt-4 text-sm font-medium text-gold transition-colors group-hover:text-gold-light">
-                          Commander →
-                        </span>
-                      </div>
-                    </a>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* ---------------- LA MAISON ---------------- */}
-        <section id="maison" className="scroll-mt-20 bg-roast py-24 sm:py-32">
-          <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-2 lg:gap-20">
-            <Reveal>
-              <Eyebrow>La maison</Eyebrow>
-              <h2 className="font-display text-4xl leading-tight font-medium sm:text-6xl">
-                Du grain vert à la tasse, <em className="text-gold">sous le même toit</em>
-              </h2>
-              <div className="mt-8 space-y-5 text-lg leading-8 text-latte">
-                <p>
-                  Café AYMANE est né d&apos;une idée simple : servir à Guéliz un café aussi soigné que ceux qu&apos;on
-                  boit à Lisbonne ou à Melbourne, sans oublier le verre de thé qu&apos;on partage ici depuis toujours.
-                </p>
-                <p>
-                  Nous sélectionnons des grains d&apos;Éthiopie, du Brésil et de Colombie, puis nous les torréfions
-                  nous-mêmes chaque mardi. Les pâtisseries sortent du four le matin même.
-                </p>
-              </div>
-              <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-gold/15 pt-8">
-                {[
-                  ["Torréfaction", "Chaque mardi"],
-                  ["Origines", "3 pays"],
-                  ["Pâtisseries", "Faites le matin"],
-                ].map(([k, v]) => (
-                  <div key={k}>
-                    <dt className="text-xs tracking-[0.2em] text-latte uppercase">{k}</dt>
-                    <dd className="mt-2 font-display text-2xl text-cream">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
-
-            <Reveal delay={150} className="grid grid-cols-5 gap-4">
-              <div className="relative col-span-3 aspect-[3/4] overflow-hidden rounded-2xl">
-                <Image
-                  src="/assets/img/photo-m187311853-1200.webp"
-                  alt="Un barista tasse le café moulu dans le porte-filtre au Café AYMANE"
-                  fill
-                  sizes="(min-width: 1024px) 320px, 60vw"
-                  className="object-cover"
-                  style={{ objectPosition: "58% 50%" }}
-                />
-              </div>
-              <div className="relative col-span-2 mt-16 aspect-[3/4] overflow-hidden rounded-2xl">
-                <Image
-                  src="/assets/img/photo-m62054123-960.jpg"
-                  alt="Tri à la main des grains de café verts avant la torréfaction"
-                  fill
-                  sizes="(min-width: 1024px) 210px, 40vw"
-                  className="object-cover"
-                  style={{ objectPosition: "25% 35%" }}
-                />
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ---------------- GALERIE ---------------- */}
-        <section id="galerie" className="scroll-mt-20 bg-espresso py-24 sm:py-32">
-          <div className="mx-auto max-w-6xl px-6">
-            <Reveal className="mb-14">
-              <Eyebrow>Galerie</Eyebrow>
-              <h2 className="font-display text-4xl font-medium sm:text-6xl">Un matin au comptoir</h2>
-            </Reveal>
-
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:grid-rows-2">
-              {gallery.map((photo, i) => {
-                const layout = [
-                  "col-span-2 md:row-span-2 aspect-square md:aspect-auto",
-                  "aspect-square",
-                  "aspect-square",
-                  "aspect-square",
-                  "aspect-square",
-                  "col-span-2 aspect-[2/1] md:hidden",
-                ][i];
-                return (
-                  <Reveal key={photo.src} delay={(i % 3) * 100} className={`group relative overflow-hidden rounded-2xl ${layout}`}>
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes={i === 0 ? "(min-width: 768px) 560px, 100vw" : "(min-width: 768px) 270px, 50vw"}
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                      style={{ objectPosition: photo.position }}
-                    />
-                  </Reveal>
-                );
-              })}
+            <div data-reveal>
+              <Menu />
             </div>
           </div>
         </section>
 
-        {/* ---------------- VISITE ---------------- */}
-        <section id="visite" className="scroll-mt-20 bg-roast py-24 sm:py-32">
-          <div className="mx-auto max-w-6xl px-6">
-            <Reveal>
-              <Eyebrow>Nous trouver</Eyebrow>
-              <h2 className="font-display text-5xl leading-none font-medium sm:text-8xl">
-                {address.street}
-                <span className="block text-gold italic">
-                  {address.district}, {address.city}
-                </span>
-              </h2>
-            </Reveal>
-
-            <div className="mt-16 grid gap-10 lg:grid-cols-5">
-              <Reveal className="lg:col-span-2">
-                <h3 className="text-xs tracking-[0.3em] text-gold uppercase">Horaires</h3>
-                <dl className="mt-6 divide-y divide-gold/15 border-y border-gold/15">
-                  {hours.map((h) => (
-                    <div key={h.days} className="flex justify-between gap-4 py-4">
-                      <dt className="text-latte">{h.days}</dt>
-                      <dd className="font-display text-xl text-cream">{h.time}</dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <h3 className="mt-10 text-xs tracking-[0.3em] text-gold uppercase">Adresse</h3>
-                <p className="mt-4 text-lg leading-8 text-cream">
-                  {address.street}
-                  <br />
-                  {address.district}, {address.city}
-                </p>
-
-                <div className="mt-8 flex flex-col gap-4 sm:flex-row lg:flex-col xl:flex-row">
-                  <a
-                    href={mapLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-ghost inline-flex h-12 items-center justify-center px-7 text-sm"
-                  >
-                    Voir le quartier
-                  </a>
-                  <a
-                    href={whatsappLink("Bonjour Café AYMANE, je voudrais réserver une table.")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-gold inline-flex h-12 items-center justify-center px-7 text-sm"
-                  >
-                    Réserver une table
-                  </a>
-                </div>
-              </Reveal>
-
-              <Reveal delay={150} className="lg:col-span-3">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-gold/15 lg:aspect-auto lg:h-full lg:min-h-[420px]">
-                  <iframe
-                    title="Carte du quartier Guéliz à Marrakech"
-                    src={mapEmbed}
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full [filter:grayscale(0.6)_sepia(0.35)_brightness(0.85)_contrast(1.05)]"
-                  />
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
+        <NosSignatures />
+        <PetitDejeuner />
+        <LesChiffres />
+        <Ambiance />
+        <AvisClients />
+        <CarteFidelite />
+        <CafeEnGrains />
+        <FAQ />
+        <NousTrouver />
       </main>
+      <RevealObserver />
 
       {/* ---------------- FOOTER ---------------- */}
-      <footer className="border-t border-gold/15 bg-espresso">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-3">
+      <footer className="bg-brun text-creme">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 sm:px-10 md:grid-cols-3">
           <div>
-            <div className="flex items-center gap-3">
-              <Logo />
-              <span className="font-display text-2xl">
-                Café <span className="text-gold">AYMANE</span>
-              </span>
-            </div>
-            <p className="mt-5 max-w-xs text-sm leading-6 text-latte">
-              Café de spécialité torréfié sur place, thé à la menthe et pâtisseries maison à Guéliz.
+            <Wordmark className="text-2xl" />
+            <p className="mt-5 max-w-xs text-sm leading-6 text-creme/70">
+              Café de spécialité torréfié sur place, café filtre, thé à la menthe et pâtisseries maison à Guéliz.
             </p>
           </div>
 
-          <nav aria-label="Pied de page">
-            <h2 className="text-xs tracking-[0.3em] text-gold uppercase">Navigation</h2>
-            <ul className="mt-5 space-y-3 text-sm">
-              {[
-                ["#menu", "La carte"],
-                ["#maison", "La maison"],
-                ["#galerie", "Galerie"],
-                ["#visite", "Nous trouver"],
-              ].map(([href, label]) => (
-                <li key={href}>
-                  <a href={href} className="link-underline text-cream/80 hover:text-cream">
-                    {label}
-                  </a>
-                </li>
+          <div>
+            <h2 className="text-[11px] font-semibold tracking-[0.22em] text-terra uppercase">Horaires</h2>
+            <dl className="mt-5 space-y-2 text-sm">
+              {hours.map((h) => (
+                <div key={h.days} className="flex justify-between gap-4 border-b border-creme/10 pb-2">
+                  <dt className="text-creme/70">{h.days}</dt>
+                  <dd className="font-semibold">{h.time}</dd>
+                </div>
               ))}
-            </ul>
-          </nav>
+            </dl>
+          </div>
 
           <div>
-            <h2 className="text-xs tracking-[0.3em] text-gold uppercase">Contact</h2>
-            <p className="mt-5 text-sm leading-6 text-cream/80">
-              {address.street}, {address.district}
-              <br />
-              Tous les jours dès 7h30
+            <h2 className="text-[11px] font-semibold tracking-[0.22em] text-terra uppercase">Contact</h2>
+            <p className="mt-5 text-sm leading-6 text-creme/80">
+              {address.street}, {address.district}, {address.city}
             </p>
             <a
-              href={whatsappLink(ORDER_MESSAGE)}
+              href={whatsappLink("Bonjour Café AYMANE, je souhaite passer une commande.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-underline mt-4 inline-block text-sm text-gold"
+              className="mt-5 inline-flex h-12 items-center rounded-full bg-creme px-6 text-sm font-semibold text-brun transition hover:-translate-y-px hover:bg-white active:scale-[0.97]"
             >
               Commander sur WhatsApp
             </a>
           </div>
         </div>
 
-        <div className="border-t border-gold/10">
-          <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-6 pr-24 text-xs text-latte sm:flex-row sm:justify-between">
+        <div className="border-t border-creme/10">
+          <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 text-xs text-creme/60 sm:flex-row sm:justify-between sm:px-10">
             <p>© Café AYMANE — site de démonstration réalisé par Aymane.</p>
-            <a href="/cafe-aymane/credits" className="link-underline hover:text-cream">
-              Photographies via Wikimedia Commons
+            <a href="/cafe-aymane/credits" className="underline-offset-4 hover:text-creme hover:underline">
+              Crédits photos
             </a>
           </div>
         </div>
       </footer>
-
-      <WhatsAppFab />
     </>
   );
 }

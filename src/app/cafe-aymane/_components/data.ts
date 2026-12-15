@@ -7,10 +7,14 @@ export function whatsappLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-const img = (file: string) => `/assets/img/${file}`;
+const photo = (file: string) => `/cafe-aymane/menu/${file}`;
+
+export const categories = ["Cafés", "Thés", "Jus", "Pâtisseries"] as const;
+export type Category = (typeof categories)[number];
 
 export type MenuItem = {
   name: string;
+  category: Category;
   description: string;
   price: number;
   image: string;
@@ -21,74 +25,74 @@ export type MenuItem = {
 export const menu: MenuItem[] = [
   {
     name: "Espresso",
+    category: "Cafés",
     description: "Double ristretto, mélange maison torréfié chaque semaine.",
     price: 15,
-    image: img("photo-m28989985-1200.webp"),
-    alt: "Espresso qui coule dans une petite tasse blanche au Café AYMANE",
-    position: "62% 62%",
+    image: photo("espresso.jpg"),
+    alt: "Espresso dans une tasse blanche sur sa soucoupe, vu de dessus",
+    position: "50% 45%",
   },
   {
     name: "Cappuccino",
+    category: "Cafés",
     description: "Espresso, lait entier monté à la vapeur, mousse onctueuse.",
     price: 22,
-    image: img("photo-c141.jpg"),
-    alt: "Cappuccino versé à la main au Café AYMANE",
-    position: "35% 55%",
+    image: photo("cappuccino.jpg"),
+    alt: "Cappuccino mousseux dans une tasse blanche sur marbre clair",
+    position: "50% 50%",
   },
   {
     name: "Flat white",
+    category: "Cafés",
     description: "Deux shots d'espresso et un lait velouté, plus serré.",
     price: 25,
-    image: img("photo-m201752739-960.jpg"),
-    alt: "Lait monté à la vapeur dans un pichet au Café AYMANE",
-    position: "40% 55%",
+    image: photo("flat-white.jpg"),
+    alt: "Flat white avec un cœur en latte art, vu de dessus sur zellige blanc",
   },
   {
     name: "Café filtre V60",
+    category: "Cafés",
     description: "Origine unique, infusé à la minute, servi en carafe.",
     price: 30,
-    image: img("photo-m61713103.jpg"),
-    alt: "Café filtre qui coule dans une carafe en verre au Café AYMANE",
-    position: "58% 45%",
+    image: photo("v60.jpg"),
+    alt: "Dripper V60 posé sur sa carafe en verre remplie de café filtre",
+    position: "72% 50%",
   },
   {
     name: "Thé à la menthe",
+    category: "Thés",
     description: "Thé vert gunpowder, menthe fraîche, servi en théière.",
     price: 18,
-    image: img("photo-f125328488.jpg"),
-    alt: "Verre de thé à la menthe fraîche et sa théière au Café AYMANE",
-    position: "55% 50%",
+    image: photo("the.jpg"),
+    alt: "Théière marocaine qui verse le thé dans des verres de menthe fraîche",
+    position: "50% 70%",
   },
   {
     name: "Jus d'orange pressé",
+    category: "Jus",
     description: "Oranges de la région, pressées à la commande.",
     price: 20,
-    image: img("photo-f404358.jpg"),
-    alt: "Verre de jus d'orange pressé au Café AYMANE",
+    image: photo("jus.jpg"),
+    alt: "Verre de jus d'orange pressé à côté d'oranges coupées sur une planche",
+    position: "72% 55%",
   },
   {
     name: "Cornes de gazelle",
+    category: "Pâtisseries",
     description: "Trois pièces, pâte d'amande et eau de fleur d'oranger.",
     price: 25,
-    image: img("photo-f204224264-500.jpg"),
-    alt: "Cornes de gazelle à la pâte d'amande au Café AYMANE",
+    image: photo("cornes.jpg"),
+    alt: "Cornes de gazelle à la pâte d'amande tout juste sorties du four",
   },
   {
     name: "Tiramisu maison",
+    category: "Pâtisseries",
     description: "Mascarpone, biscuits imbibés à l'espresso, cacao amer.",
     price: 38,
-    image: img("photo-f104101424.jpg"),
-    alt: "Part de tiramisu maison au Café AYMANE",
+    image: photo("tiramisu.jpg"),
+    alt: "Part de tiramisu saupoudrée de cacao sur une assiette blanche",
+    position: "40% 50%",
   },
-];
-
-export const gallery = [
-  { src: img("photo-m189498721.jpg"), alt: "Plateau de cafés servi le long du comptoir en bois", position: "45% 60%" },
-  { src: img("photo-m61712989.jpg"), alt: "Grains fraîchement torréfiés qui refroidissent", position: "30% 50%" },
-  { src: img("photo-m61714648-500.jpg"), alt: "Espresso versé dans une tasse blanche sur le comptoir", position: "60% 70%" },
-  { src: img("photo-f134125473-960.jpg"), alt: "Verre de thé à la menthe au soleil sur la terrasse", position: "50% 50%" },
-  { src: img("photo-m147143898-1200.webp"), alt: "Contrôle de la torréfaction des grains", position: "45% 50%" },
-  { src: img("photo-m147143894-1200.webp"), alt: "Grains verts en cours de torréfaction", position: "50% 50%" },
 ];
 
 export const hours = [
