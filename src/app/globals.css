@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-cormorant), Georgia, serif;
+
+  /* Café AYMANE */
+  --color-espresso: #1a120d;
+  --color-roast: #241912;
+  --color-mocha: #3a2a1f;
+  --color-cream: #f3e9dc;
+  --color-latte: #b9a690;
+  --color-gold: #c9a45c;
+  --color-gold-light: #e0c389;
+}
+
+/* ---------- Café AYMANE : animations et composants ---------- */
+.font-display {
+  font-variant-numeric: lining-nums;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.reveal {
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-in {
+  animation: hero-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-zoom {
+  animation: hero-zoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .hero-zoom {
+    animation: none;
+  }
+  .reveal {
+    transition: none;
+  }
+}
+
+.btn-gold {
+  border-radius: 9999px;
+  background: var(--color-gold);
+  color: var(--color-espresso);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    background-color 0.25s,
+    transform 0.2s,
+    box-shadow 0.3s;
+}
+
+.btn-gold:hover {
+  background: var(--color-gold-light);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px -12px rgb(201 164 92 / 0.7);
+}
+
+.btn-gold:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-ghost {
+  border-radius: 9999px;
+  border: 1px solid rgb(243 233 220 / 0.35);
+  color: var(--color-cream);
+  transition:
+    border-color 0.25s,
+    background-color 0.25s,
+    transform 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-gold);
+  background: rgb(201 164 92 / 0.08);
+}
+
+.btn-ghost:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.35s ease;
+}
+
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold, #c9a45c);
+  outline-offset: 3px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --foreground: #ffffff;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
