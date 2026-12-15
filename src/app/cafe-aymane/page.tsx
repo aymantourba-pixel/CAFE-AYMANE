@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Hero from "./_components/Hero";
 import Navbar, { Logo } from "./_components/Navbar";
 import Reveal from "./_components/Reveal";
 import WhatsAppFab from "./_components/WhatsAppFab";
@@ -27,61 +28,7 @@ export default function CafeAymane() {
       <Navbar />
 
       <main id="top">
-        {/* ---------------- HERO ---------------- */}
-        <section className="relative flex min-h-[100svh] items-end overflow-hidden pb-20 sm:items-center sm:pb-0">
-          <div className="hero-zoom absolute inset-0">
-            <Image
-              src="/assets/img/photo-m61716670.jpg"
-              alt="Deux filets d'espresso coulent dans une tasse blanche au comptoir du Café AYMANE"
-              fill
-              preload
-              sizes="100vw"
-              className="object-cover"
-              style={{ objectPosition: "45% 60%" }}
-            />
-          </div>
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/70 to-espresso/20 sm:bg-gradient-to-r sm:from-espresso sm:via-espresso/75 sm:to-transparent"
-          />
-
-          <div className="relative mx-auto w-full max-w-6xl px-6 pt-28">
-            <div className="max-w-xl">
-              <div className="hero-in" style={{ animationDelay: "0.1s" }}>
-                <Eyebrow>Café de spécialité · Guéliz</Eyebrow>
-              </div>
-              <h1
-                className="hero-in font-display text-5xl leading-[1.02] font-medium text-cream sm:text-7xl"
-                style={{ animationDelay: "0.25s" }}
-              >
-                Le café torréfié <em className="text-gold">au cœur</em> de Marrakech
-              </h1>
-              <p
-                className="hero-in mt-6 max-w-md text-lg leading-8 text-latte"
-                style={{ animationDelay: "0.4s" }}
-              >
-                Nos grains sont torréfiés sur place chaque semaine. Espresso, café filtre, thé à la menthe et
-                pâtisseries maison, servis dès 7h30.
-              </p>
-              <div
-                className="hero-in mt-10 flex flex-col gap-4 sm:flex-row"
-                style={{ animationDelay: "0.55s" }}
-              >
-                <a
-                  href={whatsappLink(ORDER_MESSAGE)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-gold inline-flex h-14 items-center justify-center px-9 text-base"
-                >
-                  Commander
-                </a>
-                <a href="#menu" className="btn-ghost inline-flex h-14 items-center justify-center px-9 text-base">
-                  Voir la carte
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Hero />
 
         {/* ---------------- MENU ---------------- */}
         <section id="menu" className="scroll-mt-20 bg-espresso py-24 sm:py-32">
