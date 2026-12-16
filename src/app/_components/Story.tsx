@@ -254,12 +254,12 @@ export default function Story({ photos }: { photos: Record<"grind" | "pour" | "s
         position="50% 34%"
         primary={{
           label: "Commander un V60",
-          href: whatsappLink("Bonjour Café AYMANE, je voudrais commander un café filtre V60 (30 DH)."),
+          href: whatsappLink("Bonjour Café AYMANE, je voudrais commander un café filtre V60 (24 DH)."),
           external: true,
         }}
         next={{ label: "Étape suivante : savourer", href: "#savourer" }}
       >
-        Le café filtre V60, versé à la main en quatre minutes. Une origine à la fois, servie en carafe pour 30 DH.
+        Le café filtre V60, versé à la main en quatre minutes. Une origine à la fois, servie en carafe pour 24 DH.
       </Scene>
 
       <Scene
@@ -273,7 +273,7 @@ export default function Story({ photos }: { photos: Record<"grind" | "pour" | "s
         primary={{ label: "Voir la carte", href: "#carte" }}
         next={{ label: "Étape suivante : nous trouver", href: "#trouver" }}
       >
-        Espresso à 15 DH, cappuccino, flat white, thé à la menthe et cornes de gazelle du matin.
+        Espresso à 12 DH, cappuccino, flat white, thé à la menthe et cornes de gazelle du matin.
       </Scene>
 
       <Scene

@@ -53,7 +53,7 @@ export const etapes = [
 export const signatures = [
   {
     name: "Café cannelle & fleur d'oranger",
-    price: 28,
+    price: 22,
     story:
       "Le café de nos grands-mères, revisité : un espresso allongé, un bâton de cannelle et quelques gouttes d'eau de fleur d'oranger. Doux, épicé, très marocain.",
     image: more("sig-cannelle.jpg"),
@@ -62,7 +62,7 @@ export const signatures = [
   },
   {
     name: "Latte à l'amlou",
-    price: 32,
+    price: 26,
     story:
       "Notre double espresso, un lait entier monté et une cuillère d'amlou maison — amandes grillées, huile d'argan et miel. Comme un goûter dans une tasse.",
     image: more("sig-amlou.jpg"),
@@ -71,7 +71,7 @@ export const signatures = [
   },
   {
     name: "Atay à la chiba",
-    price: 22,
+    price: 18,
     story:
       "L'hiver à Marrakech, l'atay se prend avec de la chiba (absinthe) en plus de la menthe. Plus amer, plus parfumé : le thé des connaisseurs.",
     image: more("sig-chiba.jpg"),
@@ -86,14 +86,14 @@ export const ftour = {
   formules: [
     {
       name: "Formule Beldi",
-      price: 45,
+      price: 35,
       items: ["Msemen et baghrir", "Amlou maison et miel", "Huile d'olive de la région", "Thé à la menthe"],
       image: more("ftour-baghrir.jpg"),
-      alt: "Baghrir, crêpes marocaines aux mille trous, nappées de miel",
+      alt: "Baghrir, crêpes marocaines aux mille trous, disposés en rosace sur une table de petit-déjeuner",
     },
     {
       name: "Formule Khlii",
-      price: 65,
+      price: 50,
       items: ["Œufs au khlii", "Msemen chaud", "Olives et fromage frais", "Jus d'orange pressé", "Café ou thé"],
       image: more("ftour-khlii.jpg"),
       alt: "Petit-déjeuner servi sur une nappe : œufs au plat, tomates, fromage, pain et thé",
@@ -101,10 +101,10 @@ export const ftour = {
     },
     {
       name: "Formule Msemen",
-      price: 40,
+      price: 30,
       items: ["Deux msemen", "Amlou ou miel", "Huile d'olive", "Café au choix"],
       image: more("ftour-msemen.jpg"),
-      alt: "Pile de msemen dorés et feuilletés",
+      alt: "Msemen doré et feuilleté avec du fromage frais, servi avec un thé à la menthe",
     },
   ],
 };
@@ -146,7 +146,7 @@ export const grains = [
     region: "Yirgacheffe",
     notes: "Floral, agrumes, thé noir",
     weight: "250 g",
-    price: 90,
+    price: 70,
     image: more("sac-1.jpg"),
     alt: "Sachet de café kraft refermable sur fond clair",
   },
@@ -155,7 +155,7 @@ export const grains = [
     region: "Cerrado",
     notes: "Chocolat, noisette, sucre roux",
     weight: "250 g",
-    price: 75,
+    price: 60,
     image: more("sac-2.jpg"),
     alt: "Sachet de café kraft posé sur une table blanche, ombre douce",
   },
@@ -164,7 +164,7 @@ export const grains = [
     region: "Huila",
     notes: "Caramel, fruits rouges",
     weight: "250 g",
-    price: 85,
+    price: 65,
     image: more("sac-3.jpg"),
     alt: "Sachet de café kraft et gobelet sur fond rose poudré",
   },

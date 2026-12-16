@@ -28,8 +28,8 @@ const credits = [
   ["Latte art sur table en bois", "John Murphey", "Licence Unsplash", "https://unsplash.com/photos/S20DTkRWdnA"],
   ["Verre de thé sur soucoupe", "Simon Gagner", "Licence Unsplash", "https://unsplash.com/photos/M0_nA7a8Abo"],
   ["Petit-déjeuner servi sur une nappe", "AmirHadi Manavi Moghadam", "Licence Unsplash", "https://unsplash.com/photos/sYRA7LQiyPA"],
-  ["Msemen", "Juan Emilio Prades Bel", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Msemmen.JPG"],
-  ["Baghrir avec miel", "Sabah HAANA", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Baghrir_avec_miel.jpg"],
+  ["Msemen et thé à la menthe", "Abdellah Ziki", "Licence Pexels", "https://www.pexels.com/photo/delicious-flatbread-with-cream-spread-on-wooden-table-29473854/"],
+  ["Crêpes « aux mille trous » Baghrir", "Jean-François Gornet", "CC BY-SA 2.0", "https://www.flickr.com/photos/43896901@N00/42789256441/"],
   ["Salle avec tables en bois", "Janosch Lino", "Licence Unsplash", "https://unsplash.com/photos/k6w8miMpfUI"],
   ["Comptoir clair et plante", "Ceyda Çiftci", "Licence Unsplash", "https://unsplash.com/photos/-6bhoz-59Ok"],
   ["Fauteuils devant une baie vitrée", "KWON JUNHO", "Licence Unsplash", "https://unsplash.com/photos/4bKpMYjVquo"],
@@ -49,7 +49,7 @@ export default function Credits() {
       </Link>
       <h1 className="mt-8 font-retro text-5xl font-black text-brun">Crédits photographiques</h1>
       <p className="mt-4 text-brun-soft">
-        Photographies libres de droits issues d&apos;Unsplash et de Wikimedia Commons, recadrées pour le site. Merci à leurs auteurs.
+        Photographies libres de droits issues d&apos;Unsplash, de Pexels, de Flickr et de Wikimedia Commons, recadrées pour le site. Merci à leurs auteurs.
       </p>
       <ul className="mt-12 divide-y divide-brun/15 border-y border-brun/15">
         {credits.map(([title, author, licence, url]) => (
