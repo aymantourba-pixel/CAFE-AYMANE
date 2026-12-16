@@ -5,10 +5,11 @@ import type { CSSProperties, ReactNode } from "react";
 import CountUp from "./CountUp";
 import { address, hours, whatsappLink } from "./data";
 import {
+  GOOGLE_REVIEW_URL,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
   ambiance,
-  avis,
+  avisPistes,
   chiffres,
   etapes,
   faq,
@@ -78,12 +79,21 @@ function WhatsIcon({ className = "size-4" }: { className?: string }) {
   return <img src="/cafe-aymane/whatsapp.svg" alt="" className={className} />;
 }
 
-function Stars({ n }: { n: number }) {
+// Étoiles décoratives, en contour : une invitation à noter, pas une note affichée.
+function OutlineStars({ className = "size-5" }: { className?: string }) {
   return (
-    <span className="flex gap-1 text-terra" aria-label={`${n} étoiles sur 5`} role="img">
+    <span className="flex gap-1.5 text-terra" aria-hidden>
       {Array.from({ length: 5 }, (_, i) => (
-        <svg key={i} viewBox="0 0 20 20" className={`size-4 ${i < n ? "" : "opacity-25"}`} fill="currentColor" aria-hidden>
-          <path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z" />
+        <svg
+          key={i}
+          viewBox="0 0 20 20"
+          className={className}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinejoin="round"
+        >
+          <path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z" />
         </svg>
       ))}
     </span>
@@ -155,7 +165,7 @@ export function NosSignatures() {
         <div className="mt-14 grid gap-10 lg:grid-cols-3">
           {signatures.map((s, i) => (
             <article key={s.name} data-reveal style={delay(i * 120)} className="group">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-[1.5rem] bg-[#4a2f22]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[#4a2f22] lg:aspect-[3/4]">
                 <Image
                   src={s.image}
                   alt={s.alt}
@@ -174,9 +184,9 @@ export function NosSignatures() {
                 href={whatsappLink(`Bonjour Café AYMANE, je voudrais commander : ${s.name} (${s.price} DH).`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-underline mt-5 inline-block text-sm font-semibold text-terra"
+                className="group/cta mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-terra"
               >
-                Commander sur WhatsApp →
+                <span className="link-underline group-hover/cta:bg-[length:100%_1px]">Commander sur WhatsApp →</span>
               </a>
             </article>
           ))}
@@ -311,23 +321,64 @@ export function Ambiance() {
 /* ---------------- 7. Avis clients ---------------- */
 
 export function AvisClients() {
+  // Le bouton Google n'apparaît qu'avec un vrai lien (voir GOOGLE_REVIEW_URL dans content.ts).
+  const googleUrl = GOOGLE_REVIEW_URL.startsWith("https://") ? GOOGLE_REVIEW_URL : null;
+  const cta =
+    "inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full px-8 text-[15px] font-semibold transition hover:-translate-y-px active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none sm:w-auto";
+
   return (
     <section id="avis" className="scroll-mt-16 bg-brun py-24 text-creme sm:py-32">
-      <div className={wrap}>
-        <Title crumb="Ils en parlent" accent="clients" tone="dark">
-          Avis
-        </Title>
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {avis.map((a, i) => (
-            <figure key={i} data-reveal style={delay(i * 120)} className="flex flex-col rounded-[1.5rem] bg-[#4a2f22] p-8">
-              <Stars n={a.stars} />
-              <blockquote className="mt-6 flex-1 font-retro text-xl leading-snug">« {a.quote} »</blockquote>
-              <figcaption className="mt-8 text-sm">
-                <span className="font-semibold">{a.name}</span>
-                <span className="text-creme/60"> · {a.detail}</span>
-              </figcaption>
-            </figure>
-          ))}
+      <div className={`${wrap} grid items-center gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20`}>
+        <div>
+          <Title crumb="Avis clients" accent="compte" tone="dark">
+            Votre avis
+          </Title>
+          <p data-reveal style={delay(120)} className="mt-8 max-w-lg text-[17px] leading-8 text-creme/75">
+            Un café qui vous a plu, un accueil qui vous a marqué&nbsp;? Dites-le en quelques mots. Votre avis aide
+            d&apos;autres amateurs de café à trouver notre comptoir de Guéliz, et nous aide à faire encore mieux.
+          </p>
+          <div data-reveal style={delay(200)} className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            {googleUrl && (
+              <a href={googleUrl} target="_blank" rel="noopener noreferrer" className={`${cta} bg-creme text-brun hover:bg-white`}>
+                Laisser un avis sur Google
+              </a>
+            )}
+            <a
+              href={whatsappLink("Bonjour Café AYMANE, je voudrais partager mon avis : ")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={
+                googleUrl
+                  ? `${cta} border border-creme/30 text-creme hover:border-creme/60`
+                  : `${cta} bg-creme text-brun hover:bg-white`
+              }
+            >
+              <WhatsIcon />
+              Donner mon avis sur WhatsApp
+            </a>
+          </div>
+        </div>
+
+        {/* Carte « Quelques mots suffisent » */}
+        <div data-reveal style={delay(160)} className="relative overflow-hidden rounded-[1.75rem] bg-[#4a2f22] p-8 sm:p-10">
+          <div className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-terra/15" aria-hidden />
+          <div className="relative">
+            <OutlineStars className="size-6" />
+            <p className="mt-6 font-retro text-[1.75rem] leading-tight font-bold">Quelques mots suffisent</p>
+            <ol className="mt-8 space-y-6">
+              {avisPistes.map((p) => (
+                <li key={p.n} className="flex gap-5">
+                  <span className="w-12 shrink-0 font-groovy text-3xl leading-none text-terra" aria-hidden>
+                    {p.n}
+                  </span>
+                  <span>
+                    <span className="block font-retro text-lg font-bold">{p.title}</span>
+                    <span className="mt-1 block text-[15px] leading-6 text-creme/70">{p.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>

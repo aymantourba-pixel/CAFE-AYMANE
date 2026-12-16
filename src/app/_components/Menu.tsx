@@ -81,7 +81,7 @@ export default function Menu() {
               rel="noopener noreferrer"
               className="group block rounded-[1.25rem] transition-transform duration-300 ease-out hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terra motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              <span className="relative block aspect-square overflow-hidden rounded-[1.25rem] bg-sable shadow-[0_1px_0_rgba(59,36,24,0.06)] transition-shadow duration-300 group-hover:shadow-[0_18px_40px_-18px_rgba(59,36,24,0.35)]">
+              <span className="relative block aspect-[4/3] overflow-hidden rounded-[1.25rem] sm:aspect-square bg-sable shadow-[0_1px_0_rgba(59,36,24,0.06)] transition-shadow duration-300 group-hover:shadow-[0_18px_40px_-18px_rgba(59,36,24,0.35)]">
                 <Image
                   src={item.image}
                   alt={item.alt}
@@ -96,6 +96,13 @@ export default function Menu() {
                 <span className="shrink-0 font-retro text-xl font-bold text-terra">{item.price} DH</span>
               </span>
               <span className="mt-1.5 block text-[15px] leading-6 text-brun-soft">{item.description}</span>
+              {/* Indice visible au toucher (pas de survol sur téléphone) : la carte entière commande sur WhatsApp. */}
+              <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-terra">
+                Commander
+                <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none">
+                  →
+                </span>
+              </span>
             </a>
           </li>
         ))}

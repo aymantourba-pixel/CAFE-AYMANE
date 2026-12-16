@@ -127,11 +127,16 @@ export const ambiance = [
   { src: more("amb-5.jpg"), w: 1400, h: 2100, alt: "Salle lumineuse avec suspensions en osier et plantes" },
 ];
 
-// ⚠️ AVIS À REMPLACER par de vrais avis clients (Google, Instagram…). Ne pas inventer d'avis.
-export const avis = [
-  { quote: "[Avis client à ajouter — copiez ici un vrai avis Google.]", name: "[Prénom N.]", detail: "[Avis Google]", stars: 5 },
-  { quote: "[Avis client à ajouter — copiez ici un vrai avis Google.]", name: "[Prénom N.]", detail: "[Avis Google]", stars: 5 },
-  { quote: "[Avis client à ajouter — copiez ici un vrai avis Google.]", name: "[Prénom N.]", detail: "[Avis Google]", stars: 5 },
+// Lien « Laisser un avis » de la fiche Google du café.
+// Où le trouver : Google Business Profile → « Demander des avis » → copier le lien (ex. https://g.page/r/…/review).
+// Tant que ce lien est vide, le bouton Google ne s'affiche pas : la section propose de donner son avis sur WhatsApp.
+export const GOOGLE_REVIEW_URL = "";
+
+// Ce que les clients peuvent raconter (aucun avis inventé : la section invite à en laisser un).
+export const avisPistes = [
+  { n: "01", title: "Votre boisson", text: "Le café, le thé ou la pâtisserie que vous avez goûté." },
+  { n: "02", title: "L'accueil", text: "Le service, l'ambiance, le moment passé chez nous." },
+  { n: "03", title: "Une idée", text: "Ce qui vous ferait revenir, ou ce qu'on peut améliorer." },
 ];
 
 // Origines et prix À CONFIRMER.
