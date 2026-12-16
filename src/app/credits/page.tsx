@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Crédits photographiques — Café AYMANE",
-  description: "Auteurs et licences des photographies utilisées sur le site de démonstration Café AYMANE.",
+  description: "Auteurs et licences des photographies utilisées sur le site de Café AYMANE.",
 };
 
 const credits = [
@@ -43,9 +44,9 @@ const credits = [
 export default function Credits() {
   return (
     <main className="mx-auto w-full max-w-3xl px-6 py-24">
-      <a href="/cafe-aymane" className="link-underline text-sm font-semibold text-brun">
+      <Link href="/" className="link-underline text-sm font-semibold text-brun">
         ← Retour au Café AYMANE
-      </a>
+      </Link>
       <h1 className="mt-8 font-retro text-5xl font-black text-brun">Crédits photographiques</h1>
       <p className="mt-4 text-brun-soft">
         Photographies libres de droits issues d&apos;Unsplash et de Wikimedia Commons, recadrées pour le site. Merci à leurs auteurs.

@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
+/* Fond et texte de la page : crème et brun de Café AYMANE. */
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
+  --background: #efe6da;
+  --foreground: #3b2418;
 }
 
 @theme inline {
@@ -297,13 +298,6 @@ html.lenis body {
 :focus-visible {
   outline: 2px solid var(--color-gold, #c9a45c);
   outline-offset: 3px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #000000;
-    --foreground: #ffffff;
-  }
 }
 
 body {
